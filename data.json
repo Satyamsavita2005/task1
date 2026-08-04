@@ -1,0 +1,25 @@
+{
+  "data": [
+    {"date": "2024-01-01", "product": "Laptop", "region": "North", "sales": 25000, "quantity": 100},
+    {"date": "2024-01-01", "product": "Phone", "region": "South", "sales": 15000, "quantity": 200},
+    {"date": "2024-01-01", "product": "Laptop", "region": "South", "sales": 18000, "quantity": 80},
+    {"date": "2024-01-01", "product": "Phone", "region": "North", "sales": 12000, "quantity": 150},
+    {"date": "2024-02-01", "product": "Laptop", "region": "North", "sales": 28000, "quantity": 110},
+    {"date": "2024-02-01", "product": "Phone", "region": "South", "sales": 17000, "quantity": 220},
+    {"date": "2024-02-01", "product": "Laptop", "region": "South", "sales": 20000, "quantity": 90},
+    {"date": "2024-02-01", "product": "Phone", "region": "North", "sales": 14000, "quantity": 170},
+    {"date": "2024-03-01", "product": "Laptop", "region": "North", "sales": 30000, "quantity": 120},
+    {"date": "2024-03-01", "product": "Phone", "region": "South", "sales": 19000, "quantity": 240},
+    {"date": "2024-03-01", "product": "Laptop", "region": "South", "sales": 22000, "quantity": 100},
+    {"date": "2024-03-01", "product": "Phone", "region": "North", "sales": 16000, "quantity": 190},
+    {"date": "2024-04-01", "product": "Laptop", "region": "North", "sales": 32000, "quantity": 130},
+    {"date": "2024-04-01", "product": "Phone", "region": "South", "sales": 21000, "quantity": 260},
+    {"date": "2024-04-01", "product": "Laptop", "region": "South", "sales": 24000, "quantity": 110},
+    {"date": "2024-04-01", "product": "Phone", "region": "North", "sales": 18000, "quantity": 210}
+  ],
+  "insights": [
+    "Laptops drive 55% of revenue, strongest growth in North region.",
+    "South Phone sales rising fastest - opportunity for expansion.",
+    "Total Q1 sales: $371000, upward trend for Q2 forecast."
+  ]
+}

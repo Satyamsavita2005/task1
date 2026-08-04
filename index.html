@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Dashboard - Data Visualization Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; }
+        .container { max-width: 1200px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #333; }
+        .controls { margin-bottom: 20px; }
+        select { padding: 8px; margin: 0 10px; border-radius: 5px; border: 1px solid #ddd; }
+        .chart-container { position: relative; height: 400px; margin-bottom: 20px; }
+        .insights { background: #e8f4fd; padding: 15px; border-radius: 5px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Interactive Sales Dashboard</h1>
+        <p style="text-align: center; color: #666;">Transform raw sales data into insights. Filter by product/region. <strong>Portfolio-ready data story below charts.</strong></p>
+        
+        <div class="controls">
+            <label>Product: </label>
+            <select id="productFilter">
+                <option value="">All</option>
+                <option value="Laptop">Laptop</option>
+                <option value="Phone">Phone</option>
+            </select>
+            <label>Region: </label>
+            <select id="regionFilter">
+                <option value="">All</option>
+                <option value="North">North</option>
+                <option value="South">South</option>
+            </select>
+            <button onclick="updateCharts()">Update Charts</button>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="barChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <canvas id="lineChart"></canvas>
+        </div>
+
+        <div class="insights" id="insights">
+            <h3>Key Insights</h3>
+            <ul id="insightList"></ul>
+        </div>
+    </div>
+
+    <script>
+        let rawData = [];
+
+        fetch('data.json')
+            .then(response => response.json())
+            .then(data => {
+                rawData = data.data;
+                updateCharts();
+            });
+
+        function filterData() {
+            const productFilter = document.getElementById('productFilter').value;
+            const regionFilter = document.getElementById('regionFilter').value;
+            return rawData.filter(row => 
+                (!productFilter || row.product === productFilter) &&
+                (!regionFilter || row.region === regionFilter)
+            );
+        }
+
+        function updateCharts() {
+            const filtered = filterData();
+            const ctxBar = document.getElementById('barChart').getContext('2d');
+            const ctxLine = document.getElementById('lineChart').getContext('2d');
+
+            // Aggregate for bar: Sales by Product/Region
+            const aggBar = {};
+            filtered.forEach(row => {
+                const key = `${row.product}-${row.region}`;
+                aggBar[key] = (aggBar[key] || 0) + row.sales;
+            });
+            const labelsBar = Object.keys(aggBar).map(k => k.replace('-', ' '));
+            const dataBar = Object.values(aggBar);
+
+            new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: labelsBar,
+                    datasets: [{ label: 'Sales ($)', data: dataBar, backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0'] }]
+                },
+                options: { scales: { y: { beginAtZero: true } }, plugins: { title: { display: true, text: 'Sales by Product & Region' } } }
+            });
+
+            // Line: Sales trend by product
+            const monthlySales = {};
+            filtered.forEach(row => {
+                const month = row.date.substring(5, 7); // MM
+                if (!monthlySales[row.product]) monthlySales[row.product] = {};
+                monthlySales[row.product][month] = (monthlySales[row.product][month] || 0) + row.sales;
+            });
+
+            const months = ['01', '02', '03', '04'];
+            const datasetsLine = Object.keys(monthlySales).map(product => ({
+                label: product,
+                data: months.map(m => monthlySales[product][m] || 0),
+                borderColor: product === 'Laptop' ? '#FF6384' : '#36A2EB',
+                fill: false
+            }));
+
+            new Chart(ctxLine, {
+                type: 'line',
+                data: { labels: months.map(m => `Month ${m}`), datasets: datasetsLine },
+                options: { plugins: { title: { display: true, text: 'Monthly Sales Trend' } } }
+            });
+
+            // Insights
+            if (filtered.length > 0) {
+                const totalSales = filtered.reduce((sum, row) => sum + row.sales, 0);
+                const topProduct = [...new Set(filtered.map(d => d.product))].reduce((top, p) => {
+                    const pSales = filtered.filter(d => d.product === p).reduce((s, r) => s + r.sales, 0);
+                    return pSales > top.sales ? {name: p, sales: pSales} : top;
+                }, {name: '', sales: 0});
+                document.getElementById('insightList').innerHTML = `
+                    <li>Total sales: $${totalSales.toLocaleString()}</li>
+                    <li>Top product: ${topProduct.name} ($${topProduct.sales.toLocaleString()})</li>
+                    <li>Avg sales per item: $${Math.round(totalSales / filtered.reduce((q, r) => q + r.quantity, 0))}</li>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

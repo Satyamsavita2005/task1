@@ -1,0 +1,17 @@
+Date,Product,Region,Sales,Quantity
+2024-01-01,Laptop,North,25000,100
+2024-01-01,Phone,South,15000,200
+2024-01-01,Laptop,South,18000,80
+2024-01-01,Phone,North,12000,150
+2024-02-01,Laptop,North,28000,110
+2024-02-01,Phone,South,17000,220
+2024-02-01,Laptop,South,20000,90
+2024-02-01,Phone,North,14000,170
+2024-03-01,Laptop,North,30000,120
+2024-03-01,Phone,South,19000,240
+2024-03-01,Laptop,South,22000,100
+2024-03-01,Phone,North,16000,190
+2024-04-01,Laptop,North,32000,130
+2024-04-01,Phone,South,21000,260
+2024-04-01,Laptop,South,24000,110
+2024-04-01,Phone,North,18000,210
